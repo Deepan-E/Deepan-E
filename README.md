@@ -1,14 +1,17 @@
-<!-- ================= HEADER ================= -->
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=190&color=0:050505,70:111111,100:302044&text=DEEPAN-E&fontColor=FFFFFF&fontSize=52&fontAlignY=38&desc=ENGINEERING%20%20%E2%80%A2%20%20TECHNOLOGY%20%20%E2%80%A2%20%20EXPLORATION&descAlignY=62&descSize=13&animation=fadeIn" width="100%" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:000000,75:090909,100:251333&text=DEEPAN-E&fontColor=FFFFFF&fontSize=58&fontAlignY=38&desc=ENGINEERING%20%20%E2%80%A2%20%20TECHNOLOGY%20%20%E2%80%A2%20%20EXPLORATION&descAlignY=60&descSize=13&animation=fadeIn" />
+
+<br/>
+
+<img src="https://img.shields.io/badge/STATUS-EXPLORING%20THE%20UNKNOWN-111111?style=for-the-badge&labelColor=000000&color=302044" />
 
 </div>
 
-<!-- ================= INTRODUCTION ================= -->
+---
 
-# Hey, I'm Deepan! 👋
+## Hey, I'm Deepan! 👋
 
 **ECE Graduate | Exploring the World of Technology**
 
@@ -18,31 +21,37 @@ I'm interested in connecting concepts across different areas of technology and t
 
 ---
 
-## ⚙️ Technical Universe
+## ⚙️ TECHNICAL UNIVERSE
 
-**Programming & Databases**
+### Programming & Databases
 
-![Python](https://img.shields.io/badge/Python-111111?style=flat-square&logo=python&logoColor=FFFFFF)
-![MySQL](https://img.shields.io/badge/MySQL-111111?style=flat-square&logo=mysql&logoColor=FFFFFF)
+<p>
+<img src="https://img.shields.io/badge/Python-111111?style=for-the-badge&logo=python&logoColor=white" />
+<img src="https://img.shields.io/badge/MySQL-111111?style=for-the-badge&logo=mysql&logoColor=white" />
+</p>
 
-**Operating Systems & Tools**
+### Operating Systems & Development Tools
 
-![Linux](https://img.shields.io/badge/Linux-111111?style=flat-square&logo=linux&logoColor=FFFFFF)
-![Windows](https://img.shields.io/badge/Windows-111111?style=flat-square&logo=windows&logoColor=FFFFFF)
-![Git](https://img.shields.io/badge/Git-111111?style=flat-square&logo=git&logoColor=FFFFFF)
-![GitHub](https://img.shields.io/badge/GitHub-111111?style=flat-square&logo=github&logoColor=FFFFFF)
-![VS Code](https://img.shields.io/badge/VS_Code-111111?style=flat-square&logo=visualstudiocode&logoColor=FFFFFF)
+<p>
+<img src="https://img.shields.io/badge/Linux-111111?style=for-the-badge&logo=linux&logoColor=white" />
+<img src="https://img.shields.io/badge/Windows-111111?style=for-the-badge&logo=windows&logoColor=white" />
+<img src="https://img.shields.io/badge/Git-111111?style=for-the-badge&logo=git&logoColor=white" />
+<img src="https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=white" />
+<img src="https://img.shields.io/badge/VS_Code-111111?style=for-the-badge&logo=visualstudiocode&logoColor=white" />
+</p>
 
-**Infrastructure & Emerging Technologies**
+### Infrastructure & Emerging Technologies
 
-![Networking](https://img.shields.io/badge/Networking-111111?style=flat-square)
-![Cloud](https://img.shields.io/badge/Cloud_Computing-111111?style=flat-square)
-![Storage](https://img.shields.io/badge/Storage_Systems-111111?style=flat-square)
-![AI](https://img.shields.io/badge/AI-111111?style=flat-square&labelColor=302044)
+<p>
+<img src="https://img.shields.io/badge/Networking-111111?style=for-the-badge&logo=cisco&logoColor=white" />
+<img src="https://img.shields.io/badge/Cloud_Computing-111111?style=for-the-badge&logo=icloud&logoColor=white" />
+<img src="https://img.shields.io/badge/Storage_Systems-111111?style=for-the-badge&logo=databricks&logoColor=white" />
+<img src="https://img.shields.io/badge/AI-251333?style=for-the-badge&labelColor=111111&logoColor=white" />
+</p>
 
 ---
 
-## 🌌 Current Explorations
+## 🌌 CURRENT EXPLORATIONS
 
 - Improving Python programming and problem-solving skills.
 - Exploring Linux and operating system fundamentals.
@@ -53,40 +62,53 @@ I'm interested in connecting concepts across different areas of technology and t
 
 ---
 
-## 🚀 Featured Projects
+## 🚀 FEATURED PROJECTS
 
-*A growing collection of practical implementations, experiments, and technical explorations.*
+<div align="center">
 
-<!-- Add your project cards here as repositories become available. -->
-
----
-
-## 📊 GitHub Activity
-
-<!-- GitHub statistics can be added after your profile has some activity. -->
-
----
-
-## 🤝 Connect With Me
-
-<div align="left">
-
-[![GitHub](https://img.shields.io/badge/GitHub-Deepan--E-111111?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Deepan-E)
+| Project | Description | Tech |
+|:---|:---|:---:|
+| **PHISHIELD** | Phishing detection and analysis project. | Python |
+| **More coming soon** | Practical experiments and technical implementations. | — |
 
 </div>
 
-<!-- Add LinkedIn and professional email when available. -->
+---
+
+## 📊 GITHUB ACTIVITY
+
+<div align="center">
+
+<img width="49%" src="https://github-readme-stats.vercel.app/api?username=Deepan-E&show_icons=true&hide_border=true&bg_color=000000&title_color=FFFFFF&text_color=CCCCCC&icon_color=A855F7&ring_color=A855F7" />
+
+<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Deepan-E&layout=compact&hide_border=true&bg_color=000000&title_color=FFFFFF&text_color=CCCCCC" />
+
+</div>
+
+---
+
+## 🤝 CONNECT WITH ME
+
+<div align="center">
+
+<a href="https://github.com/Deepan-E">
+<img src="https://img.shields.io/badge/GitHub-Deepan--E-111111?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+
+<!-- Add your LinkedIn URL and professional email here -->
+
+</div>
 
 ---
 
 <div align="center">
 
-*Understanding the system, not just the interface.*
+### ✦ Understanding the system, not just the interface.
 
 <br/>
 
 `$ git commit -m "figuring things out"`
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=100&section=footer&color=0:302044,50:111111,100:050505" width="100%" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=0:251333,50:090909,100:000000" />
 
 </div>
