@@ -1,27 +1,39 @@
 
+<!-- ===================================================== -->
+<!--             DEEPAN-E | BLACK HOLE EDITION             -->
+<!-- ===================================================== -->
+
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:000000,75:090909,100:251333&text=DEEPAN-E&fontColor=FFFFFF&fontSize=58&fontAlignY=38&desc=ENGINEERING%20%20%E2%80%A2%20%20TECHNOLOGY%20%20%E2%80%A2%20%20EXPLORATION&descAlignY=60&descSize=13&animation=fadeIn" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:000000,65:090909,100:21152D&text=DEEPAN-E&fontColor=FFFFFF&fontSize=60&fontAlignY=38&desc=ENGINEERING%20%20%E2%80%A2%20%20TECHNOLOGY%20%20%E2%80%A2%20%20EXPLORATION&descAlignY=62&descSize=13&animation=fadeIn" />
 
 <br/>
 
-<img src="https://img.shields.io/badge/STATUS-EXPLORING%20THE%20UNKNOWN-111111?style=for-the-badge&labelColor=000000&color=302044" />
+<img src="https://img.shields.io/badge/EXPLORING_THE_UNKNOWN-080808?style=for-the-badge&labelColor=080808&color=30203F" />
+
+<br/><br/>
+
+[![GitHub](https://img.shields.io/badge/GitHub-Deepan--E-111111?style=flat-square&logo=github&logoColor=white)](https://github.com/Deepan-E)
 
 </div>
 
 ---
 
-## Hey, I'm Deepan! 👋
+<!-- ABOUT -->
 
-**ECE Graduate | Exploring the World of Technology**
+## 👋 Hello, I'm Deepan!
+
+**ECE Graduate | Technology Enthusiast**
 
 I enjoy understanding how things work beneath the surface — from software and operating systems to networks, cloud infrastructure, and emerging technologies.
 
-I'm interested in connecting concepts across different areas of technology and turning what I learn into practical implementations.
+My interests span multiple areas of IT, and I enjoy connecting concepts, experimenting with technologies, and turning theoretical knowledge into practical implementations.
 
 ---
 
-## ⚙️ TECHNICAL UNIVERSE
+<!-- TECH STACK -->
+
+## ⚙️ Technical Universe
 
 ### Programming & Databases
 
@@ -43,51 +55,86 @@ I'm interested in connecting concepts across different areas of technology and t
 ### Infrastructure & Emerging Technologies
 
 <p>
-<img src="https://img.shields.io/badge/Networking-111111?style=for-the-badge&logo=cisco&logoColor=white" />
-<img src="https://img.shields.io/badge/Cloud_Computing-111111?style=for-the-badge&logo=icloud&logoColor=white" />
-<img src="https://img.shields.io/badge/Storage_Systems-111111?style=for-the-badge&logo=databricks&logoColor=white" />
-<img src="https://img.shields.io/badge/AI-251333?style=for-the-badge&labelColor=111111&logoColor=white" />
+<img src="https://img.shields.io/badge/Networking-111111?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Cloud_Computing-111111?style=for-the-badge" />
+<img src="https://img.shields.io/badge/IT_Infrastructure-111111?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Storage_Systems-111111?style=for-the-badge" />
+<img src="https://img.shields.io/badge/AI-30203F?style=for-the-badge&labelColor=111111" />
 </p>
 
 ---
 
-## 🌌 CURRENT EXPLORATIONS
+<!-- CURRENT FOCUS -->
 
-- Improving Python programming and problem-solving skills.
+## 🌌 Current Focus
+
+- Strengthening Python programming and problem-solving.
 - Exploring Linux and operating system fundamentals.
-- Learning networking and IT infrastructure.
-- Understanding cloud architecture and storage systems.
+- Understanding computer networking and infrastructure.
+- Learning cloud architecture and storage technologies.
 - Exploring Artificial Intelligence and automation.
-- Strengthening database and SQL fundamentals.
+- Improving database and SQL fundamentals.
+- Building practical projects and technical experiments.
 
 ---
 
-## 🚀 FEATURED PROJECTS
+<!-- PROJECTS -->
+
+## 🚀 Featured Projects
 
 <div align="center">
 
-| Project | Description | Tech |
-|:---|:---|:---:|
-| **PHISHIELD** | Phishing detection and analysis project. | Python |
-| **More coming soon** | Practical experiments and technical implementations. | — |
+| Project | Description |
+|:---|:---|
+| **PHISHIELD** | Phishing-related project. |
+| **More projects coming soon** | Practical implementations and technical experiments. |
 
 </div>
 
+<!-- Add repository links and technology details when published. -->
+
 ---
 
-## 📊 GITHUB ACTIVITY
+<!-- GITHUB STATISTICS -->
+
+## 📊 GitHub Activity
 
 <div align="center">
 
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=Deepan-E&show_icons=true&hide_border=true&bg_color=000000&title_color=FFFFFF&text_color=CCCCCC&icon_color=A855F7&ring_color=A855F7" />
+<img width="49%" src="https://github-readme-stats.vercel.app/api?username=Deepan-E&show_icons=true&hide_border=true&bg_color=000000&title_color=FFFFFF&text_color=CCCCCC&icon_color=A855F7" />
 
 <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Deepan-E&layout=compact&hide_border=true&bg_color=000000&title_color=FFFFFF&text_color=CCCCCC" />
 
+<br/>
+
+<img width="90%" src="https://github-readme-streak-stats.herokuapp.com/?user=Deepan-E&hide_border=true&background=000000&ring=A855F7&fire=FFFFFF&currStreakLabel=FFFFFF&sideLabels=CCCCCC&dates=777777" />
+
 </div>
 
 ---
 
-## 🤝 CONNECT WITH ME
+<!-- LEARNING ORBIT -->
+
+## 🪐 Learning Orbit
+
+<div align="center">
+
+| Area | Focus |
+|:---|:---|
+| Python | Improving |
+| SQL | Strengthening fundamentals |
+| Linux | Exploring |
+| Networking | Learning |
+| Cloud | Exploring |
+| AI | Exploring |
+
+</div>
+
+---
+
+<!-- CONNECT -->
+
+## 🤝 Connect With Me
 
 <div align="center">
 
@@ -95,20 +142,33 @@ I'm interested in connecting concepts across different areas of technology and t
 <img src="https://img.shields.io/badge/GitHub-Deepan--E-111111?style=for-the-badge&logo=github&logoColor=white" />
 </a>
 
-<!-- Add your LinkedIn URL and professional email here -->
+<!-- Replace with your actual LinkedIn profile URL -->
+<!-- <a href="YOUR_LINKEDIN_URL">
+<img src="https://img.shields.io/badge/LinkedIn-111111?style=for-the-badge&logo=linkedin&logoColor=white" />
+</a> -->
+
+<!-- Add your professional email when ready -->
 
 </div>
 
 ---
 
+<!-- FOOTER -->
+
 <div align="center">
 
-### ✦ Understanding the system, not just the interface.
+### "Understanding the system, not just the interface."
 
 <br/>
 
 `$ git commit -m "figuring things out"`
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=0:251333,50:090909,100:000000" />
+<br/>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:21152D,50:090909,100:000000" />
 
 </div>
+
+<!-- ===================================================== -->
+<!--                  END OF README                       -->
+<!-- ===================================================== -->
