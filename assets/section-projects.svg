@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" width="1200" height="72" role="img" aria-label="04 PROJECTS">
+<style>.tw{animation:tw 5s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}.cur{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}</style>
+<defs>
+<linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#A855F7" stop-opacity=".9"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="g" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="1200" height="72" fill="#000000"/>
+<circle cx="623.2" cy="25.5" r="0.5" fill="#fff" opacity="0.31"/>
+<circle cx="713.7" cy="0.7" r="0.5" fill="#fff" opacity="0.38"/>
+<circle cx="119.8" cy="35.5" r="0.5" fill="#fff" opacity="0.62"/>
+<circle cx="145.1" cy="22.9" r="1.2" fill="#fff" opacity="0.87" class="tw" style="animation-delay:5.0s;animation-duration:5.4s"/>
+<circle cx="881.0" cy="37.9" r="0.7" fill="#fff" opacity="0.89" class="tw" style="animation-delay:4.1s;animation-duration:4.2s"/>
+<circle cx="1196.5" cy="18.0" r="0.7" fill="#fff" opacity="0.69"/>
+<circle cx="360.3" cy="58.1" r="1.2" fill="#fff" opacity="0.54"/>
+<circle cx="1015.3" cy="50.0" r="1.0" fill="#fff" opacity="0.33" class="tw" style="animation-delay:4.7s;animation-duration:6.5s"/>
+<circle cx="484.3" cy="8.2" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="1019.7" cy="26.0" r="0.8" fill="#fff" opacity="0.80"/>
+<circle cx="516.8" cy="7.1" r="0.6" fill="#fff" opacity="0.89"/>
+<circle cx="64.3" cy="18.4" r="0.8" fill="#fff" opacity="0.86"/>
+<circle cx="394.1" cy="68.2" r="0.6" fill="#fff" opacity="0.72"/>
+<circle cx="1196.9" cy="1.6" r="1.0" fill="#fff" opacity="0.31" class="tw" style="animation-delay:3.9s;animation-duration:4.6s"/>
+<circle cx="734.2" cy="4.0" r="0.7" fill="#fff" opacity="0.84"/>
+<circle cx="417.0" cy="45.1" r="0.6" fill="#fff" opacity="0.91" class="tw" style="animation-delay:5.2s;animation-duration:6.3s"/>
+<circle cx="1055.8" cy="14.4" r="0.8" fill="#fff" opacity="0.67"/>
+<circle cx="258.0" cy="54.0" r="0.6" fill="#fff" opacity="0.74"/>
+<circle cx="699.4" cy="7.3" r="1.0" fill="#fff" opacity="0.89"/>
+<circle cx="266.5" cy="24.5" r="1.2" fill="#fff" opacity="0.60"/>
+<circle cx="1016.3" cy="65.4" r="1.2" fill="#fff" opacity="0.91"/>
+<circle cx="138.3" cy="45.7" r="1.5" fill="#fff" opacity="0.91"/>
+<circle cx="280.7" cy="37.2" r="0.7" fill="#fff" opacity="0.74"/>
+<circle cx="15.6" cy="8.5" r="0.5" fill="#fff" opacity="0.46" class="tw" style="animation-delay:0.4s;animation-duration:3.9s"/>
+<circle cx="29.6" cy="53.4" r="0.5" fill="#fff" opacity="0.63" class="tw" style="animation-delay:2.7s;animation-duration:4.3s"/>
+<circle cx="241.0" cy="13.5" r="0.5" fill="#fff" opacity="0.59"/>
+<circle cx="316.5" cy="60.9" r="1.5" fill="#fff" opacity="0.39"/>
+<circle cx="1195.9" cy="35.8" r="0.6" fill="#fff" opacity="0.49"/>
+<circle cx="68.4" cy="11.2" r="0.8" fill="#fff" opacity="0.70" class="tw" style="animation-delay:0.3s;animation-duration:3.7s"/>
+<circle cx="858.9" cy="42.4" r="0.8" fill="#fff" opacity="0.82" class="tw" style="animation-delay:3.0s;animation-duration:6.5s"/>
+<circle cx="301.4" cy="59.7" r="1.5" fill="#fff" opacity="0.54"/>
+<circle cx="854.2" cy="71.6" r="0.8" fill="#fff" opacity="0.40"/>
+<circle cx="741.0" cy="39.3" r="0.8" fill="#fff" opacity="0.60"/>
+<circle cx="38.4" cy="55.5" r="0.7" fill="#fff" opacity="0.35"/>
+<circle cx="521.3" cy="24.3" r="1.2" fill="#fff" opacity="0.77"/>
+<circle cx="1059.5" cy="57.3" r="0.6" fill="#fff" opacity="0.66"/>
+<circle cx="947.8" cy="51.2" r="1.0" fill="#fff" opacity="0.93"/>
+<circle cx="91.2" cy="6.9" r="1.2" fill="#fff" opacity="0.69"/>
+<circle cx="34" cy="34" r="9" fill="none" stroke="#A855F7" stroke-width="1.6"/><circle cx="34" cy="34" r="3" fill="#fff"/>
+<text x="62" y="41" font-family="'SF Mono','Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="14" letter-spacing="3" fill="#A855F7">04</text>
+<text x="112" y="43" font-family="'SF Mono','Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" letter-spacing="7" fill="#A855F7" opacity=".55" filter="url(#g)">PROJECTS</text>
+<text x="112" y="43" font-family="'SF Mono','Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" letter-spacing="7" fill="#fff">PROJECTS</text>
+<rect x="0" y="62" width="1200" height="1.5" fill="url(#ln)"/>
+</svg>
