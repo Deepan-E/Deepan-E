@@ -44,8 +44,8 @@ const r1 = (n) => Math.round(n * 10) / 10;
 const c = {
   bg: '#000000', fg: '#FFFFFF', muted: '#8C8C8C', hud: '#A855F7', faint: '#1C1C1C',
   bar: '#000000', barText: '#C4C4C4', shadow: '#000000',
-  diskLo: '#30203F', diskMid: '#A855F7', diskHi: '#F6EEFF', halo: '#B77BFA',
-  haze: '#A855F7', hazeOpacity: 0.14, star: '#FFFFFF', planet: '#050505',
+  diskLo: '#4A4A4A', diskMid: '#C8C8C8', diskHi: '#FFFFFF', halo: '#B77BFA',
+  haze: '#A855F7', hazeOpacity: 0.09, star: '#FFFFFF', planet: '#050505',
 };
 
 const ID = {
@@ -204,7 +204,7 @@ ${REDUCED}`;
 <defs>
   <clipPath id="frame"><rect width="${W}" height="${H}" rx="14"/></clipPath>
   <radialGradient id="sun" cx="600" cy="134" r="420" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 134) scale(1 0.32) translate(-600 -134)">
-    <stop offset="0" stop-color="${c.diskHi}" stop-opacity="0.95"/><stop offset="0.25" stop-color="${c.diskMid}" stop-opacity="0.45"/><stop offset="1" stop-color="${c.diskMid}" stop-opacity="0"/>
+    <stop offset="0" stop-color="${c.diskHi}" stop-opacity="0.95"/><stop offset="0.25" stop-color="${c.haze}" stop-opacity="0.38"/><stop offset="1" stop-color="${c.haze}" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="limb" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 </defs>

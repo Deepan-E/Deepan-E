@@ -63,6 +63,26 @@ PROJECT = dict(
 ORBIT = [("Python", "Improving", 0, 205, True), ("SQL", "Strengthening fundamentals", 0, 25, False),
          ("Linux", "Exploring", 1, 150, False), ("Networking", "Learning", 1, 330, False),
          ("Cloud", "Exploring", 2, 215, False), ("AI", "Exploring", 2, 35, False)]
+TELEMETRY = [  # snapshot of public repo data, 16 Dec 2026 (no followers/stars: not available offline)
+    ("PUBLIC REPOS", "9", "GITHUB.COM/DEEPAN-E"),
+    ("LANGUAGES", "6", "PY HTML CSS SQL +2"),
+    ("PRIMARY", "Python", "BY FILE SIZE"),
+    ("MYSQL PROJECTS", "2", "LIBRARY \u00b7 ACCESSLENS"),
+    ("LATEST MISSION", "PHISHIELD", "V3.0 \u00b7 PYTHON"),
+    ("SNAPSHOT", "16 DEC", "2026 \u00b7 REPO DATA"),
+]
+SPECTRUM = [("Python", 65), ("HTML", 20), ("CSS", 7), ("SQL", 6), ("Other", 2)]  # % of code by file size, notebooks excluded
+FLIGHT = [
+    ("MSN-01", "PHISHIELD",
+     "A local, offline-first email investigation platform that flags suspicious email characteristics using explainable rules. An educational cybersecurity project.",
+     ["PYTHON \u00b7 HTML", "CSS \u00b7 SQL"], "https://github.com/Deepan-E/Phishield"),
+    ("MSN-02", "ACCESSLENS",
+     "IAM change impact and verification engine: analyses the consequences of access-permission changes before they are applied. In progress; all data is fictional.",
+     ["PYTHON \u00b7 SQL", "IN PROGRESS"], "https://github.com/Deepan-E/AccessLens"),
+    ("MSN-03", "LIBRARY SYSTEM",
+     "A menu-driven Python and MySQL application for books, members, issuing and returning, automatic fines and reports.",
+     ["PYTHON \u00b7 MYSQL"], "https://github.com/Deepan-E/library-management-system"),
+]
 QUOTE = "Understanding the system, not just the interface."
 COMMIT = 'git commit -m "figuring things out"'
 CONNECT = [("connect-github", "GitHub  ·  @Deepan-E", "repo"),
@@ -148,16 +168,16 @@ def panel(W, H, label, idx, body, glow=(0.9, 0.12), seed=1, header=True):
             f'@keyframes bl{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}.bl{{animation:bl 1.1s steps(1) infinite}}'
             f'@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
             f'<defs><radialGradient id="neb" cx="{gx:.0f}" cy="{gy:.0f}" r="{max(W,H)*0.75:.0f}" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0" stop-color="{P}" stop-opacity="0.30"/><stop offset="0.45" stop-color="{DEEP}" stop-opacity="0.35"/>'
+            f'<stop offset="0" stop-color="{P}" stop-opacity="0.09"/><stop offset="0.45" stop-color="{DEEP}" stop-opacity="0.14"/>'
             f'<stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
             f'<radialGradient id="neb2" cx="{W-gx:.0f}" cy="{H-gy*0.5:.0f}" r="{max(W,H)*0.45:.0f}" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0" stop-color="{DEEP}" stop-opacity="0.55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
+            f'<stop offset="0" stop-color="{DEEP}" stop-opacity="0.18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
             f'<linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="{P}" stop-opacity="0.9"/>'
             f'<stop offset="1" stop-color="{P}" stop-opacity="0"/></linearGradient></defs>'
             f'<rect width="{W}" height="{H}" rx="16" fill="#000"/>'
             f'<rect width="{W}" height="{H}" rx="16" fill="url(#neb2)"/><rect width="{W}" height="{H}" rx="16" fill="url(#neb)"/>'
             + "".join(st) +
-            f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="15" fill="none" stroke="{P}" stroke-opacity="0.5"/>'
+            f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"/>'
             f'<path d="{br}" fill="none" stroke="{P}" stroke-width="1.8" stroke-linecap="round"/>'
             + head + body + '</svg>')
 
@@ -173,7 +193,7 @@ def chip(x, y, label, icon, h=40, fs=15):
     w = int((14 + 22 + 10) * s + tw(label, fs, True) + 18 * s)
     ai = icon == "AI"
     g = (f'<g transform="translate({x} {y})"><rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="{10*s:.0f}" '
-         f'fill="{"#1A0F2A" if ai else "#07040D"}" stroke="{P}" stroke-opacity="{1 if ai else 0.6}" stroke-width="1.3"/>')
+         f'fill="{"#1A0F2A" if ai else "#07040D"}" stroke="{P}" stroke-opacity="{1 if ai else 0.5}" stroke-width="1.3"/>')
     if ai:
         g += (text(14 * s, h / 2 + 6 * s, "AI", 16 * s, "#FFFFFF", 800)
               + f'<rect x="{14*s}" y="{h/2+10*s}" width="{20*s}" height="2" rx="1" fill="{P}"/>')
@@ -245,50 +265,72 @@ def tech_panel():
     return panel(FULL, H, "TECHNICAL UNIVERSE", "03", "".join(b), (0.5, 0.0), 5), H
 
 
-def project_panel(H):
-    b = [text(38, 104, PROJECT["id"], 13, P, 700, MONO, ls=3),
-         text(38, 142, PROJECT["name"], 30, "#FFFFFF", 700, ls=6)]
-    y = 172
-    for ln in wrap(PROJECT["desc"], 17, HALF - 76):
-        b.append(text(38, y, ln, 17, "#D0D0D0")); y += 25
-    y += 10
-    bh = 96
-    b.append(f'<rect x="38" y="{y}" width="{HALF-76}" height="{bh}" rx="10" fill="#000" fill-opacity=".5" stroke="{P}" '
-             f'stroke-opacity=".5" stroke-dasharray="5 6"/>')
-    b.append(f'<g transform="translate({HALF/2-13} {y+22})" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" '
-             f'stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="24" height="18" rx="3"/>'
-             f'<circle cx="9" cy="10" r="2.2"/><path d="m1 18 7-6 6 5 4-3 7 6"/></g>')
-    b.append(text(HALF / 2, y + 68, "SCREENSHOT PLACEHOLDER", 12, "#8C8C8C", 700, MONO, "middle", 2.5))
-    y += bh + 30
-    for k, v in (("TECH", PROJECT["tech"]), ("REPO", PROJECT["repo"])):
-        b.append(text(38, y, k, 12, P, 700, MONO, ls=2.5) + text(98, y, v, 14, "#AFAFAF", 400, MONO)); y += 26
-    return panel(HALF, H, "FEATURED PROJECTS / MISSION LOG", "04", "".join(b), (0.9, 0.9), 6), y
-
-
-def orbit_panel(H):
-    cx, cy = HALF // 2, 258
-    orbits = [(100, 50), (180, 90), (255, 128)]
-    rng = np.random.default_rng(9)
+def telemetry_panel():
+    H = 420
+    cx, cy = 250, 238
+    orbits = [(88, 42), (156, 74), (222, 104)]
     b = []
     for rx, ry in orbits:
-        b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="#4a3a5e" stroke-width="1"/>')
-    b.append(f'<defs><radialGradient id="hole"><stop offset=".5" stop-color="#000"/><stop offset=".78" stop-color="{P}" stop-opacity=".6"/>'
+        b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="#3a3a3a" stroke-width="1"/>')
+    b.append(f'<defs><radialGradient id="hole"><stop offset=".5" stop-color="#000"/><stop offset=".78" stop-color="{P}" stop-opacity=".5"/>'
              f'<stop offset="1" stop-color="{P}" stop-opacity="0"/></radialGradient>'
              f'<radialGradient id="act"><stop offset="0" stop-color="{P}" stop-opacity=".6"/><stop offset="1" stop-color="{P}" stop-opacity="0"/></radialGradient></defs>'
-             f'<circle cx="{cx}" cy="{cy}" r="44" fill="url(#hole)"/><circle cx="{cx}" cy="{cy}" r="15" fill="#000" stroke="#fff" stroke-width="1.5"/>')
+             f'<circle cx="{cx}" cy="{cy}" r="40" fill="url(#hole)"/><circle cx="{cx}" cy="{cy}" r="14" fill="#000" stroke="#fff" stroke-width="1.5"/>')
     halo = 'paint-order="stroke" stroke="#000" stroke-width="5" stroke-linejoin="round"'
     for name, status, o, ang, active in ORBIT:
         rx, ry = orbits[o]
-        a = math.radians(ang)
-        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+        a_ = math.radians(ang)
+        x, y = cx + rx * math.cos(a_), cy + ry * math.sin(a_)
         if active:
-            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="26" fill="url(#act)"/><circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="none" '
-                     f'stroke="{P}" stroke-opacity=".6"/><circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{P}"/>')
+            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="24" fill="url(#act)"/><circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="none" '
+                     f'stroke="{P}" stroke-opacity=".6"/><circle cx="{x:.1f}" cy="{y:.1f}" r="6.5" fill="{P}"/>')
         else:
-            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="#fff" fill-opacity=".9"/>')
-        b.append(text(f"{x:.1f}", f"{y+30:.1f}", name.upper(), 17, "#FFFFFF", 700, anchor="middle", ls=1.5, extra=halo))
-        b.append(text(f"{x:.1f}", f"{y+49:.1f}", status, 14, "#A8A8A8", anchor="middle", extra=halo))
-    return panel(HALF, H, "LEARNING ORBIT", "05", "".join(b), (0.5, 0.5), 7)
+            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#fff" fill-opacity=".9"/>')
+        b.append(text(f"{x:.1f}", f"{y+28:.1f}", name.upper(), 16, "#FFFFFF", 700, anchor="middle", ls=1.4, extra=halo))
+        b.append(text(f"{x:.1f}", f"{y+46:.1f}", status, 13, "#A8A8A8", anchor="middle", extra=halo))
+    b.append(text(cx, H - 26, "LEARNING ORBIT", 11, "#8A8A8A", 700, MONO, "middle", 2.5))
+    # readouts
+    rx0, colW = 520, 196
+    for i, (lab, val, unit) in enumerate(TELEMETRY):
+        x = rx0 + (i % 3) * colW
+        y = 88 + (i // 3) * 112
+        w, h, k = colW - 14, 98, 10
+        b.append(f'<path d="M{x} {y+k}V{y}H{x+k} M{x+w-k} {y}H{x+w}V{y+k} M{x+w} {y+h-k}V{y+h}H{x+w-k} M{x+k} {y+h}H{x}V{y+h-k}" '
+                 f'fill="none" stroke="{P}" stroke-opacity=".8" stroke-width="1.4"/>')
+        b.append(text(x + 14, y + 26, lab, 10.5, "#8A8A8A", 700, MONO, ls=2))
+        size = 36 if len(val) <= 6 else 22
+        b.append(text(x + 13, y + 66 if size == 36 else y + 62, val, size, "#FFFFFF", 300 if size == 36 else 600, ls=0 if size == 36 else 1.5))
+        b.append(text(x + 14, y + 86, unit, 9.5, P, 600, MONO, ls=1.2))
+    # spectral composition
+    b.append(text(rx0, 330, "SPECTRAL COMPOSITION  \u00b7  CODE BY FILE SIZE, NOTEBOOKS EXCLUDED", 10.5, "#8A8A8A", 700, MONO, ls=1.6))
+    sw, cur = colW * 3 - 14, rx0
+    shades = ["#FFFFFF", "#C4C4C4", "#8E8E8E", "#636363", "#404040"]
+    tot = sum(v for _, v in SPECTRUM)
+    leg = []
+    for (nm, v), col in zip(SPECTRUM, shades):
+        w = max(3, v / tot * sw - 2)
+        b.append(f'<rect x="{cur:.1f}" y="342" width="{w:.1f}" height="14" fill="{col}"/>')
+        leg.append(f'<tspan fill="{col}">\u25a0</tspan> {nm.upper()} {v}%')
+        cur += w + 2
+    b.append(f'<text x="{rx0}" y="382" font-family="{MONO}" font-size="11" letter-spacing="1" fill="#C8C8C8" xml:space="preserve">'
+             + "    ".join(leg) + '</text>')
+    b.append(f'<rect x="490" y="84" width="1" height="{H-110}" fill="#FFFFFF" fill-opacity=".14"/>')
+    return panel(FULL, H, "MISSION TELEMETRY", "04", "".join(b), (0.5, 0.0), 8), H
+
+
+def flight_card(i):
+    mid, name, desc, tags, _url = FLIGHT[i]
+    H = 124
+    b = [text(36, 44, mid, 12, P, 700, MONO, ls=3), text(36, 82, name, 25 if len(name) < 12 else 21, "#FFFFFF", 700, ls=4)]
+    y = 42
+    for ln in wrap(desc, 16, 520):
+        b.append(text(318, y, ln, 16, "#D4D4D4")); y += 23
+    ty = 46
+    for t in tags:
+        b.append(text(884, ty, t, 12, "#B0B0B0", 600, MONO, ls=1.5)); ty += 22
+    b.append(f'<path d="M1074 74 1098 50M1082 50H1098V66" fill="none" stroke="{P}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+    b.append(f'<rect x="290" y="24" width="1" height="{H-48}" fill="#FFFFFF" fill-opacity=".14"/>')
+    return panel(FULL, H, name, "", "".join(b), (0.08, 0.5), 30 + i, header=False)
 
 
 def strip(label, idx, seed):
@@ -314,20 +356,20 @@ def terminal_panel(H):
 # ------------------------------------------------------------------ run
 if __name__ == "__main__":
     t_svg, t_h = tech_panel()
-    # two-up rows share one height
+    tel_svg, tel_h = telemetry_panel()
     a0, ay = about_panel(600); e0, ey = explore_panel(600)
     H1 = int(max(ay, ey)) + 6
-    p0, py = project_panel(600)
-    H2 = max(int(py) + 24, 430)
     save("panel-about.svg", about_panel(H1)[0])
     save("panel-explorations.svg", explore_panel(H1)[0])
     save("panel-tech.svg", t_svg)
-    save("panel-projects.svg", project_panel(H2)[0])
-    save("panel-orbit.svg", orbit_panel(H2))
+    save("panel-telemetry.svg", tel_svg)
+    save("strip-flightlog.svg", strip("FLIGHT LOG", "05", 20))
+    for i in range(len(FLIGHT)):
+        save(f"flight-{i+1}.svg", flight_card(i))
     save("strip-activity.svg", strip("GITHUB ACTIVITY", "06", 21))
     save("strip-connect.svg", strip("CONNECT WITH ME", "07", 22))
     save("panel-quote.svg", quote_panel(176))
     save("panel-terminal.svg", terminal_panel(176))
     for slug, label, icon in CONNECT:
         chip_file(slug, label, icon)
-    print("panels written:", dict(row1=H1, tech=t_h, row3=H2))
+    print("panels written:", dict(row1=H1, tech=t_h, telemetry=tel_h))

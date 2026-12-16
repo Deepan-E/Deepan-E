@@ -8,7 +8,7 @@
 <defs>
   <clipPath id="frame"><rect width="1200" height="170" rx="14"/></clipPath>
   <radialGradient id="sun" cx="600" cy="134" r="420" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 134) scale(1 0.32) translate(-600 -134)">
-    <stop offset="0" stop-color="#F6EEFF" stop-opacity="0.95"/><stop offset="0.25" stop-color="#A855F7" stop-opacity="0.45"/><stop offset="1" stop-color="#A855F7" stop-opacity="0"/>
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.25" stop-color="#A855F7" stop-opacity="0.38"/><stop offset="1" stop-color="#A855F7" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="limb" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 </defs>
