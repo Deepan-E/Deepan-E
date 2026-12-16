@@ -325,8 +325,6 @@ def make_orbit():
 
 # ---------------------------------------------------------------- run
 if __name__ == "__main__":
-    make_hero()
-    make_footer()
     for i, (slug, title) in enumerate([
         ("technical-universe", "TECHNICAL UNIVERSE"), ("current-explorations", "CURRENT EXPLORATIONS"),
         ("featured-projects", "FEATURED PROJECTS / MISSION LOG"), ("github-activity", "GITHUB ACTIVITY"),

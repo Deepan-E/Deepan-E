@@ -1,12 +1,12 @@
 <!--
   DEEPAN-E — BLACK HOLE EDITION (v2)
   Palette: #000000 black · #FFFFFF white · #888888 grey · #A855F7 cosmic purple (accent only)
-  All artwork lives in /assets and can be regenerated with:  python tools/make_assets.py
+  Artwork lives in /assets. Regenerate with:  python tools/make_assets.py  and  node tools/make_singularity.mjs
   Anything marked TODO is a placeholder for you to fill in.
 -->
 
 <div align="center">
-  <img src="assets/black-hole-header.png" alt="DEEPAN-E — Engineering • Technology • Exploration. A black hole with a purple accretion disk, a ringed planet and a planetary horizon." width="100%">
+  <img src="assets/singularity-hero.svg" alt="DEEPAN-E — ECE graduate exploring the world of technology. A single black hole with a purple accretion disk in deep space. Engineering, Technology, Exploration." width="100%">
 </div>
 
 <br>
@@ -77,7 +77,7 @@
     <td>
       <h3>PHISHIELD</h3>
       <p>A project related to phishing detection and analysis.</p>
-      <p><img src="https://img.shields.io/badge/stack-TODO-000000?style=flat-square&labelColor=111111&color=30203F" alt="Technology tags — to be added"></p>
+      <p><b>Tech:</b> <code>TODO — add technology tags</code></p>
       <p>
         <b>Repository:</b> <code>TODO — add repository link</code><br>
         <b>Screenshot:</b> <code>TODO — optional, e.g. assets/phishield.png</code>
@@ -163,4 +163,4 @@
 $ git commit -m "figuring things out"
 ```
 
-<img src="assets/cosmic-footer.png" alt="A thin white planetary horizon with a faint purple atmospheric glow against a starfield" width="100%">
+<img src="assets/singularity-end.svg" alt="End of transmission. Understanding the system, not just the interface." width="100%">
