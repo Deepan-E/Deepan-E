@@ -33,7 +33,7 @@ def anim(attr, values, dur, extra=""):
 def picture(path, x, y, size):
     mime = {"svg": "svg+xml", "jpg": "jpeg"}.get(path.rsplit(".", 1)[1], path.rsplit(".", 1)[1])
     data = base64.b64encode(open(path, "rb").read()).decode()
-    return f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/{mime};base64,{data}"/>'
+    return f'<image x="{x}" y="{y}" width="{size}" height="{size}" style="mix-blend-mode:screen" href="data:image/{mime};base64,{data}"/>'
 
 def logo(slug):
     for ext in ("png", "svg", "jpg", "jpeg", "webp"):
@@ -74,32 +74,44 @@ def save(name, w, h, body, top=False, bottom=False, sides=(True, True), label=""
 
 def hero():
     cx, cy = 870, 250
-    b = [f'<ellipse cx="{cx}" cy="{cy}" rx="330" ry="250" fill="url(#glow)"/>']
-    def flow(d, color, width, dash, dur, op=1):
-        return (f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-opacity="{op}" pathLength="100" stroke-dasharray="{dash}" stroke-linecap="round">'
-                f'{anim("stroke-dashoffset", "0;-100", dur)}</path>')
-    def band(d, width, dur):  # soft glow + solid light + moving streaks
-        return (f'<path d="{d}" fill="none" stroke="{P}" stroke-width="{width*2.2}" stroke-opacity=".7" filter="url(#soft)"/>'
-                f'<path d="{d}" fill="none" stroke="#C9A2FF" stroke-width="{width}" stroke-opacity=".55"/>'
-                + flow(d, W, width * .35, "7 5 2 11", dur) + flow(d, P, width * .25, "3 9", dur * 1.6))
-    # light from the far side, bent over the top and under the bottom
-    b.append(band(f"M{cx-158} {cy}C{cx-158} {cy-205} {cx+158} {cy-205} {cx+158} {cy}", 24, 5))
-    b.append(band(f"M{cx-140} {cy}C{cx-135} {cy+178} {cx+135} {cy+178} {cx+140} {cy}", 9, 6))
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="118" fill="#000"/>')
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="122" fill="none" stroke="#fff" stroke-width="3">{anim("stroke-opacity", "1;.6;1", 3)}</circle>')
-    # flat disk crossing in front
-    for i, (rx, ry, wd) in enumerate([(300, 34, 3), (262, 26, 7), (222, 18, 10), (182, 9, 9)]):
-        d = f"M{cx-rx} {cy}C{cx-rx/2} {cy-ry/4} {cx+rx/2} {cy-ry/4} {cx+rx} {cy}C{cx+rx/2} {cy+ry} {cx-rx/2} {cy+ry} {cx-rx} {cy}"
-        b.append(band(d, wd, 3 + (3 - i)))
-    r = random.Random(3)
-    for i in range(26):  # matter spiralling in
-        a, dur = r.uniform(0, 6.28), r.uniform(3, 7)
-        x, y = cx + 300 * math.cos(a), cy + 200 * math.sin(a)
-        mx, my = cx + 200 * math.cos(a + 1.3), cy + 120 * math.sin(a + 1.3)
-        ex, ey = cx + 122 * math.cos(a + 2.4), cy + 122 * math.sin(a + 2.4)
-        b.append(f'<circle r="{r.uniform(1,2.6):.1f}" fill="{P if i%3 else W}" opacity="0"><animateMotion dur="{dur:.1f}s" begin="-{r.uniform(0,7):.1f}s" repeatCount="indefinite" path="M{x:.0f} {y:.0f}Q{mx:.0f} {my:.0f} {ex:.0f} {ey:.0f}"/>{anim("opacity", "0;1;0", round(dur,1), f"""begin="-{r.uniform(0,7):.1f}s" """)}</circle>')
+    r = random.Random(9)
+    def stroke(d, color, width, op=1, extra="", inner=""):
+        return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-opacity="{op}" stroke-linecap="round" {extra}>{inner}</path>'
+    def streak(d, color, width, op):  # light flowing along a path
+        dash, dur = r.randint(8, 30), round(r.uniform(3, 8), 1)
+        return stroke(d, color, width, op, f'pathLength="100" stroke-dasharray="{dash} {50-dash}"', anim("stroke-dashoffset", "0;-100", dur))
+    def shade(rad):  # white-hot inside, cosmic purple outside
+        return W if rad < 150 else r.choice([W, "#E9DDFF", "#C9A2FF"]) if rad < 172 else r.choice(["#C084FC", P, "#7C3AED"])
+    def over(k): return f"M{cx-k} {cy}C{cx-k} {cy-k*1.33:.0f} {cx+k} {cy-k*1.33:.0f} {cx+k} {cy}"
+    def under(k): return f"M{cx-k} {cy}C{cx-k} {cy+k*1.33:.0f} {cx+k} {cy+k*1.33:.0f} {cx+k} {cy}"
+    blur = 'filter="url(#soft)"'
+    b = [f'<ellipse cx="{cx}" cy="{cy}" rx="330" ry="250" fill="url(#glow)"/>',
+         stroke(over(162), "#7C3AED", 52, .65, blur), stroke(over(140), W, 20, .8, blur), stroke(under(140), P, 24, .6, blur)]
+    for i in range(30):  # light from behind, bent over the top
+        k = 124 + i * 2.3
+        b.append(stroke(over(k), shade(k), 1.3, .55 - i * .012) + streak(over(k), shade(k), r.uniform(1, 2.6), 1 - i * .022))
+    for i in range(11):  # thinner image underneath
+        k = 124 + i * 3
+        b.append(stroke(under(k), shade(k), 1, .45 - i * .03) + streak(under(k), shade(k), 1.6, .9 - i * .06))
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="119" fill="#000"/>')
+    b.append(stroke(f"M{cx-121} {cy}a121 121 0 1 0 242 0a121 121 0 1 0 -242 0", W, 9, .7, blur, anim("stroke-opacity", ".9;.45;.9", 3)))
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="120" fill="none" stroke="#fff" stroke-width="2.5"/>')
+    # accretion disk passes across the lower part, leaving the centre black
+    def disk(rx, ry, dy): return f"M{cx-rx} {cy}C{cx-rx*.55:.0f} {cy+dy+ry:.0f} {cx+rx*.55:.0f} {cy+dy+ry:.0f} {cx+rx} {cy}"
+    b += [stroke(disk(300, 12, 62), P, 30, .7, blur), stroke(disk(230, 6, 62), W, 12, .9, blur)]
+    for i in range(26):
+        d = disk(322 - i * r.uniform(.5, 1.5), i - 12, 66)
+        col = shade(124 + abs(i - 9) * 5)
+        b.append(stroke(d, col, 1.2, .6) + streak(d, col, r.uniform(1, 2.8), 1))
+    for i in range(40):  # cosmic dust spiralling in
+        a, dur = r.uniform(0, 6.28), round(r.uniform(3, 7), 1)
+        x, y = cx + 300 * math.cos(a), cy + 210 * math.sin(a)
+        mx, my = cx + 205 * math.cos(a + 1.3), cy + 160 * math.sin(a + 1.3)
+        ex, ey = cx + 126 * math.cos(a + 2.4), cy + 126 * math.sin(a + 2.4)
+        begin = f'begin="-{r.uniform(0, dur):.1f}s"'
+        b.append(f'<circle r="{r.uniform(.8, 2.4):.1f}" fill="{P if i % 2 else W}" opacity="0"><animateMotion dur="{dur}s" {begin} repeatCount="indefinite" path="M{x:.0f} {y:.0f}Q{mx:.0f} {my:.0f} {ex:.0f} {ey:.0f}"/>{anim("opacity", "0;1;0", dur, begin)}</circle>')
     b += [t(52, 156, "// PROFILE.README", 14, P, extra='letter-spacing="5"'),
-          t(48, 250, "DEEPAN-E", 86, W, font=SANS, extra='font-weight="800" letter-spacing="6"'),
+          t(48, 250, "DEEPAN-E", 80, W, font=SANS, extra='font-weight="800" letter-spacing="5"'),
           t(54, 296, "ECE GRADUATE  →  SOFTWARE & IT", 19, extra='letter-spacing="3"'),
           t(54, 332, "Understanding the system, not just the interface.", 16, G, font=SANS, extra='font-style="italic"')]
     save("01-hero", 1200, 500, "".join(b), top=True, label="DEEPAN-E, ECE graduate moving into software and IT")
@@ -142,7 +154,7 @@ def projects():
     save("04-projects", 1200, 80, title(46, "PROJECTS"), label="Projects")
     for i, (slug, name, stack, what, _) in enumerate(PROJECTS):
         path = logo(slug)
-        mark = picture(path, 52, 24, 68) if path else (f'<circle cx="86" cy="58" r="22" fill="{P}"/><ellipse cx="86" cy="58" rx="38" ry="9" fill="none" stroke="#fff" transform="rotate(-20 86 58)"/>')
+        mark = picture(path, 42, 14, 88) if path else (f'<circle cx="86" cy="58" r="22" fill="{P}"/><ellipse cx="86" cy="58" rx="38" ry="9" fill="none" stroke="#fff" transform="rotate(-20 86 58)"/>')
         b = [card(30, 8, 1140, 100, 4 + i), mark,
              t(146, 50, name, 21, extra='font-weight="700"'), t(146, 80, what, 15, G, font=SANS), t(880, 50, stack, 13, "#C9A2FF", True),
              f'<rect x="980" y="36" width="160" height="44" rx="22" fill="{P}">{anim("opacity", "1;.65;1", 2.4)}</rect>', t(1060, 63, "LAUNCH 🚀", 15, W, True, extra='font-weight="700"')]
@@ -184,7 +196,8 @@ def footer():
     b = [f'<path d="{limb}" fill="none" stroke="{P}" stroke-width="30" filter="url(#soft)">{anim("stroke-opacity", ".9;.5;.9", 4)}</path>',
          f'<path d="{limb}V300H0Z" fill="#0D0618"/><path d="{limb}" fill="none" stroke="#E9DDFF" stroke-width="2.5"/>',
          t(600, 150, "END OF TRANSMISSION", 15, "#C9A2FF", True, extra='letter-spacing="8"'),
-         t(600, 200, '$ git commit -m "figuring things out" ▌', 22, W, True)]
+         t(587, 200, '$ git commit -m "figuring things out"', 22, W, True),
+         f'<rect x="846" y="180" width="11" height="25" fill="#fff">{anim("opacity", "1;0", 1, 'calcMode="discrete"')}</rect>']
     save("09-footer", 1200, 260, "".join(b), bottom=True, label="End of transmission. git commit: figuring things out")
 
 def readme():
