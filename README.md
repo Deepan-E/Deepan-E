@@ -1,4 +1,4 @@
-<p><img src="assets/panel/01-hero.svg" width="100%" align="top" alt="DEEPAN-E"><!--
+<p><img src="assets/panel/01-hero.webp" width="100%" align="top" alt="DEEPAN-E, ECE graduate moving into software and IT"><!--
 --><img src="assets/panel/02-stack.svg" width="100%" align="top" alt="About and tech stack"><!--
 --><img src="assets/panel/03-orbit.svg" width="100%" align="top" alt="Learning orbit"><!--
 --><img src="assets/panel/04-projects.svg" width="100%" align="top" alt="projects"><!--

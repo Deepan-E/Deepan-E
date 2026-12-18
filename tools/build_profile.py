@@ -13,10 +13,10 @@ USER = "Deepan-E"
 ABOUT = ["Hey, I'm Deepan, a B.E. graduate in Electronics and Communication Engineering moving into software and IT.",
          "I like understanding how things work beneath the surface, from software and operating systems to networks,",
          "cloud infrastructure and emerging technologies, and turning what I learn into practical projects."]
-STACK = [("PROGRAMMING + DATA", ["Python", "SQL", "MySQL"]), ("OPERATING SYSTEMS", ["Linux", "Windows"]), ("EMERGING TECH", ["Artificial Intelligence"]),
+STACK = [("PROGRAMMING + DATA", ["Python", "SQL", "MySQL"]), ("OPERATING SYSTEMS", ["Linux"]), ("EMERGING TECH", ["Artificial Intelligence"]),
          ("DEVELOPMENT TOOLS", ["Git", "GitHub", "VS Code", "MySQL Workbench"]), ("INFRASTRUCTURE", ["Networking", "IT Infrastructure", "Cloud Computing", "Storage Systems"])]
 ORBIT = [("Python & problem solving", "Improving"), ("SQL & databases", "Strengthening fundamentals"), ("Linux & OS fundamentals", "Exploring"),
-         ("Networking & IT infra", "Learning"), ("Cloud architecture & storage", "Exploring"), ("AI & automation", "Exploring")]
+         ("Networking & IT infra", "Learning"), ("Cloud architecture & storage", "Exploring"), ("AI fundamentals", "Exploring"), ("Cybersecurity fundamentals", "Learning")]
 PROJECTS = [("phishield", "PHISHIELD", "Python", "Offline-first email investigation that flags suspicious mail with explainable rules", "https://github.com/Deepan-E/Phishield"),
             ("accesslens", "ACCESSLENS", "Python", "IAM change impact and verification engine (in progress)", "https://github.com/Deepan-E/AccessLens"),
             ("library", "Library Management System", "Python · MySQL", "Menu-driven library application backed by a database", "https://github.com/Deepan-E/library-management-system")]
@@ -72,50 +72,6 @@ def save(name, w, h, body, top=False, bottom=False, sides=(True, True), label=""
            f'<rect width="{w}" height="{h}" fill="#000"/>{"".join(stars)}{body}{edge}</svg>')
     open(os.path.join(OUT, name + ".svg"), "w", encoding="utf-8").write(svg)
 
-def hero():
-    cx, cy = 870, 250
-    r = random.Random(9)
-    def stroke(d, color, width, op=1, extra="", inner=""):
-        return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-opacity="{op}" stroke-linecap="round" {extra}>{inner}</path>'
-    def streak(d, color, width, op):  # light flowing along a path
-        dash, dur = r.randint(8, 30), round(r.uniform(3, 8), 1)
-        return stroke(d, color, width, op, f'pathLength="100" stroke-dasharray="{dash} {50-dash}"', anim("stroke-dashoffset", "0;-100", dur))
-    def shade(rad):  # white-hot inside, cosmic purple outside
-        return W if rad < 150 else r.choice([W, "#E9DDFF", "#C9A2FF"]) if rad < 172 else r.choice(["#C084FC", P, "#7C3AED"])
-    def over(k): return f"M{cx-k} {cy}C{cx-k} {cy-k*1.33:.0f} {cx+k} {cy-k*1.33:.0f} {cx+k} {cy}"
-    def under(k): return f"M{cx-k} {cy}C{cx-k} {cy+k*1.33:.0f} {cx+k} {cy+k*1.33:.0f} {cx+k} {cy}"
-    blur = 'filter="url(#soft)"'
-    b = [f'<ellipse cx="{cx}" cy="{cy}" rx="330" ry="250" fill="url(#glow)"/>',
-         stroke(over(162), "#7C3AED", 52, .65, blur), stroke(over(140), W, 20, .8, blur), stroke(under(140), P, 24, .6, blur)]
-    for i in range(30):  # light from behind, bent over the top
-        k = 124 + i * 2.3
-        b.append(stroke(over(k), shade(k), 1.3, .55 - i * .012) + streak(over(k), shade(k), r.uniform(1, 2.6), 1 - i * .022))
-    for i in range(11):  # thinner image underneath
-        k = 124 + i * 3
-        b.append(stroke(under(k), shade(k), 1, .45 - i * .03) + streak(under(k), shade(k), 1.6, .9 - i * .06))
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="119" fill="#000"/>')
-    b.append(stroke(f"M{cx-121} {cy}a121 121 0 1 0 242 0a121 121 0 1 0 -242 0", W, 9, .7, blur, anim("stroke-opacity", ".9;.45;.9", 3)))
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="120" fill="none" stroke="#fff" stroke-width="2.5"/>')
-    # accretion disk passes across the lower part, leaving the centre black
-    def disk(rx, ry, dy): return f"M{cx-rx} {cy}C{cx-rx*.55:.0f} {cy+dy+ry:.0f} {cx+rx*.55:.0f} {cy+dy+ry:.0f} {cx+rx} {cy}"
-    b += [stroke(disk(300, 12, 62), P, 30, .7, blur), stroke(disk(230, 6, 62), W, 12, .9, blur)]
-    for i in range(26):
-        d = disk(322 - i * r.uniform(.5, 1.5), i - 12, 66)
-        col = shade(124 + abs(i - 9) * 5)
-        b.append(stroke(d, col, 1.2, .6) + streak(d, col, r.uniform(1, 2.8), 1))
-    for i in range(40):  # cosmic dust spiralling in
-        a, dur = r.uniform(0, 6.28), round(r.uniform(3, 7), 1)
-        x, y = cx + 300 * math.cos(a), cy + 210 * math.sin(a)
-        mx, my = cx + 205 * math.cos(a + 1.3), cy + 160 * math.sin(a + 1.3)
-        ex, ey = cx + 126 * math.cos(a + 2.4), cy + 126 * math.sin(a + 2.4)
-        begin = f'begin="-{r.uniform(0, dur):.1f}s"'
-        b.append(f'<circle r="{r.uniform(.8, 2.4):.1f}" fill="{P if i % 2 else W}" opacity="0"><animateMotion dur="{dur}s" {begin} repeatCount="indefinite" path="M{x:.0f} {y:.0f}Q{mx:.0f} {my:.0f} {ex:.0f} {ey:.0f}"/>{anim("opacity", "0;1;0", dur, begin)}</circle>')
-    b += [t(52, 156, "// PROFILE.README", 14, P, extra='letter-spacing="5"'),
-          t(48, 250, "DEEPAN-E", 80, W, font=SANS, extra='font-weight="800" letter-spacing="5"'),
-          t(54, 296, "ECE GRADUATE  →  SOFTWARE & IT", 19, extra='letter-spacing="3"'),
-          t(54, 332, "Understanding the system, not just the interface.", 16, G, font=SANS, extra='font-style="italic"')]
-    save("01-hero", 1200, 500, "".join(b), top=True, label="DEEPAN-E, ECE graduate moving into software and IT")
-
 def about_stack():
     b = [title(46, "ABOUT")] + [t(600, 106 + i * 28, s, 16, "#DDD", True, SANS) for i, s in enumerate(ABOUT)]
     b.append(title(230, "TECH STACK"))
@@ -137,7 +93,7 @@ def about_stack():
 
 def orbit():
     cx, cy = 600, 485
-    radii, phase = [365, 505, 300, 240, 435, 180], [204, 75, 244, 291, 316, 81]  # chosen so labels never collide
+    radii, phase = [310, 455, 505, 215, 262, 406, 358], [154, 221, 125, 73, 204, 58, 315]  # chosen so labels never collide
     def ring(a, c): return f"M{cx+a} {cy}A{a} {c} 0 1 1 {cx-a} {cy}A{a} {c} 0 1 1 {cx+a} {cy}"
     b = [title(46, "LEARNING ORBIT"), f'<circle cx="{cx}" cy="{cy}" r="170" fill="url(#glow)"/>']
     b += [f'<path d="{ring(a, a*.72)}" fill="none" stroke="{P}" stroke-opacity=".45" stroke-dasharray="3 8"/>' for a in radii]
@@ -204,7 +160,7 @@ def readme():
     def img(n, w="100%", alt=""):
         return f'<img src="assets/panel/{n}.svg" width="{w}" align="top" alt="{esc(alt or n[3:])}">'
     def link(url, inner): return f'<a href="{url}">{inner}</a>'
-    parts = [img("01-hero", alt="DEEPAN-E"), img("02-stack", alt="About and tech stack"), img("03-orbit", alt="Learning orbit"), img("04-projects")]
+    parts = ['<img src="assets/panel/01-hero.webp" width="100%" align="top" alt="DEEPAN-E, ECE graduate moving into software and IT">', img("02-stack", alt="About and tech stack"), img("03-orbit", alt="Learning orbit"), img("04-projects")]
     parts += [link(u, img("05-" + s, alt=n)) for s, n, _, _, u in PROJECTS]
     parts += [img("06-activity", alt="GitHub activity"), img("07-connect")]
     parts.append("".join(link(u, img("08-" + s, "33.333%", n)) for s, n, _, u in CONNECT))
@@ -214,6 +170,6 @@ def readme():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (hero, about_stack, orbit, projects, activity, connect, footer, readme):
+    for f in (about_stack, orbit, projects, activity, connect, footer, readme):
         f()
     print("built")
