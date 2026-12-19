@@ -13,7 +13,7 @@ USER = "Deepan-E"
 ABOUT = ["Hey, I'm Deepan, a B.E. graduate in Electronics and Communication Engineering moving into software and IT.",
          "I like understanding how things work beneath the surface, from software and operating systems to networks,",
          "cloud infrastructure and emerging technologies, and turning what I learn into practical projects."]
-STACK = [("PROGRAMMING + DATA", ["Python", "SQL", "MySQL"]), ("OPERATING SYSTEMS", ["Linux"]), ("EMERGING TECH", ["Artificial Intelligence"]),
+STACK = [("PROGRAMMING + DATA", ["Python", "SQL", "MySQL"]), ("OPERATING SYSTEMS", ["Linux"]), ("AI + SECURITY", ["Artificial Intelligence", "Cybersecurity Fundamentals"]),
          ("DEVELOPMENT TOOLS", ["Git", "GitHub", "VS Code", "MySQL Workbench"]), ("INFRASTRUCTURE", ["Networking", "IT Infrastructure", "Cloud Computing", "Storage Systems"])]
 ORBIT = [("Python & problem solving", "Improving"), ("SQL & databases", "Strengthening fundamentals"), ("Linux & OS fundamentals", "Exploring"),
          ("Networking & IT infra", "Learning"), ("Cloud architecture & storage", "Exploring"), ("AI fundamentals", "Exploring"), ("Cybersecurity fundamentals", "Learning")]

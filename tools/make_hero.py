@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, N = 1200, 500, 48
-CX, CY, R = 860, 292, 106
+CX, CY, R = 860, 292, 122
 rng = np.random.default_rng(7)
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 TAU = 2 * np.pi
@@ -108,6 +108,29 @@ def plasma_fog(t):
         sample(PLASMA[1], v, (xx - CX) * .9 - t * 800) * np.exp(-np.abs(d / half) * 2.5)
     return env * a ** 1.5 * (1 + .6 * np.exp(-((xx - CX + 1.3 * R) / 140) ** 2)) * .42
 
+# matter and light spiralling into the hole: it speeds up, stretches, reddens and vanishes at the horizon
+PARTS = [(rng.uniform(0, TAU), rng.uniform(R + 40, R + 125), rng.random(), rng.uniform(.9, 1.3), rng.uniform(.8, 1.2)) for _ in range(46)]
+
+def fall(a0, rmax, s, turn):
+    rho = R + (rmax - R) * (1 - s) ** 1.7
+    th = a0 + turn * 1.9 * s ** 1.4
+    return CX + rho * np.cos(th), CY + rho * np.sin(th) * .94
+
+def absorb_layer(t):
+    layer = Image.new("RGB", (W, H))
+    dr = ImageDraw.Draw(layer)
+    for a0, rmax, dly, size, turn in PARTS:
+        s = (t + dly) % 1
+        b = min(1, (s ** .5) * ((1 - s) ** .7) * 2.4)          # fades in, then dies at the horizon
+        warm = s ** 2                                          # dimmer and redder near the horizon
+        col = (int(255 * b * (.95 - .4 * warm)), int(215 * b * (1 - .7 * warm)), int(255 * b))
+        x, y = fall(a0, rmax, s, turn)
+        xt, yt = fall(a0, rmax, max(s - .035, 0), turn)         # a short tail behind each spark
+        dr.line([(xt, yt), (x, y)], fill=tuple(int(c * .45) for c in col), width=1)
+        dr.ellipse((x - size * 1.0, y - size * 1.0, x + size * 1.0, y + size * 1.0), fill=col)
+    a = np.asarray(layer.filter(ImageFilter.GaussianBlur(.5)), float) * 1.6 * np.clip(r - R + 2, 0, 1)[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
 def blur(a, radius):
     im = Image.fromarray((np.clip(a / 4, 0, 1) * 255).astype(np.uint8))
     return np.asarray(im.filter(ImageFilter.GaussianBlur(radius)), float) / 255 * 4
@@ -134,6 +157,8 @@ def frame(i):
     lum = 1 - np.exp(-.85 * light)
     img = np.stack([np.interp(lum, stops, cols[:, c]) for c in range(3)], -1)
     pic = Image.fromarray(img.astype(np.uint8))
+    ab = np.asarray(absorb_layer(t), float)
+    pic = Image.fromarray((255 - (255 - np.asarray(pic, float)) * (255 - ab) / 255).astype(np.uint8))
     sky = Image.new("RGB", (W, H))
     dr = ImageDraw.Draw(sky)
     for sx, sy, size, op, twinkle, ph in stars:
